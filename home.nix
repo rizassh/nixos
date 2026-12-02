@@ -40,6 +40,12 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     history.size = 10000;
+
+    shellAliases = {
+      rebuild = "cd ~/projects/nixos && git add -A && sudo nixos-rebuild switch --flake .#nixos; cd -";
+      update  = "cd ~/projects/nixos && nix flake update && git add -A && sudo nixos-rebuild switch --flake .#nixos; cd -";
+    };
+    
     initContent = ''
     bindkey '^H'      backward-kill-word   # Ctrl+Backspace: delete previous word
     bindkey '^[[3;5~' kill-word            # Ctrl+Delete: delete next word

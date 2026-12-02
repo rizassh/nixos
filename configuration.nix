@@ -80,7 +80,18 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh = {
+  	enable = true;
+  	openFirewall = true;
+  	settings = {
+  	  PasswordAuthentication = true;
+  	  KbdInteractiveAuthentication = false;
+  	  PermitRootLogin = "no";
+  	  AllowUsers = [ "shaz" ];
+  	  MaxAuthTries = 3;
+  	  PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+  	};
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
